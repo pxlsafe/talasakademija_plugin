@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Talas Akademija</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/login.css">
+    <meta charset="UTF-8">
+</head>
+<body>
+    <div id="root"></div>
+    <div id="video-library-container" style="margin-top: 20px;"></div>
+    <script src="js/libs/CSInterface.js"></script>
+    <script>
+     
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof CSInterface !== 'undefined') {
+                window.cs = new CSInterface();
+                
+               
+            }
+        });
+    </script>
+    <script src="js/linkHistory.js"></script>
+    <script src="launchChrome.js"></script>
+    <script src="js/bundle.js" onerror="console.error('Failed to load bundle.js')"></script>
+    <script>
+        
+        document.addEventListener('keydown', function(e) {
+            // Check if target is an input or contenteditable
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) {
+                // Allow copy/paste in input fields
+                if ((e.metaKey || e.ctrlKey) && (e.key === 'c' || e.key === 'v')) {
+                    return true;
+                }
+            }
+            
+            // Prevent dev tools shortcuts
+            if (
+                // Ctrl/Cmd + Shift + I (Dev Tools)
+                ((e.ctrlKey || e.metaKey) && e.shiftKey && e.keyCode === 73) ||
+                // Ctrl/Cmd + Shift + C (Dev Tools)
+                ((e.ctrlKey || e.metaKey) && e.shiftKey && e.keyCode === 67) ||
+                // F12 (Dev Tools)
+                e.keyCode === 123
+            ) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        document.addEventListener('load', function() {
+            const iframes = document.getElementsByTagName('iframe');
+            Array.from(iframes).forEach(iframe => {
+                iframe.contentWindow.document.addEventListener('contextmenu', function(e) {
+                    const isLinkHistory = e.target.closest('.link-history');
+                    if (isLinkHistory) {
+                        return true;
+                    }
+                    e.preventDefault();
+                    return false;
+                }, false);
+            });
+        });
+    </script>
+    <script>
+        if (typeof module === 'object') { window.module = module; module = undefined; }
+    </script>
+</body>
+</html>

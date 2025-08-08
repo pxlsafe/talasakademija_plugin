@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest Version="6.0" ExtensionBundleId="com.talas.akademija" ExtensionBundleVersion="1.0.0"
+    ExtensionBundleName="Talas Akademija" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <ExtensionList>
+        <Extension Id="com.talas.akademija" Version="1.0" />
+    </ExtensionList>
+    <ExecutionEnvironment>
+        <HostList>
+            <Host Name="PPRO" Version="[15.0,99.9]" />
+        </HostList>
+        <LocaleList>
+            <Locale Code="All" />
+        </LocaleList>
+        <RequiredRuntimeList>
+            <RequiredRuntime Name="CSXS" Version="6.0" />
+        </RequiredRuntimeList>
+    </ExecutionEnvironment>
+    <DispatchInfoList>
+        <Extension Id="com.talas.akademija">
+            <DispatchInfo >
+                <Resources>
+                    <MainPath>./index.html</MainPath>
+                    <ScriptPath>./jsx/hostscript.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                        <Parameter>--enable-media-stream</Parameter>
+                        <Parameter>--enable-clipboard</Parameter>
+                        <Parameter>--enable-system-flash</Parameter>
+                        <Parameter>--enable-speech-input</Parameter>
+                        <Parameter>--enable-usermedia-screen-capturing</Parameter>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--disable-web-security</Parameter>
+                        <Parameter>--allow-running-insecure-content</Parameter>
+                        <Parameter>--enable-experimental-web-platform-features</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>true</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>Talas Akademija</Menu>
+                    <Geometry>
+                        <Size>
+                            <Height>600</Height>
+                            <Width>350</Width>
+                        </Size>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+    </DispatchInfoList>
+  <RequiredPermissions>
+        <RequiredPermission>media-stream</RequiredPermission>
+        <RequiredPermission>screen-capture</RequiredPermission>
+        <RequiredPermission>microphone</RequiredPermission>
+        <RequiredPermission>file-system</RequiredPermission>
+        <RequiredPermission>network</RequiredPermission>
+        <RequiredPermission>elevated-permissions</RequiredPermission>
+        <RequiredPermission>write-filesystem</RequiredPermission>
+        <RequiredPermission>shell</RequiredPermission>
+        <LocalFileSystem>true</LocalFileSystem>
+        <System>true</System>
+        <Clipboard>true</Clipboard>
+    </RequiredPermissions>
+</ExtensionManifest> 

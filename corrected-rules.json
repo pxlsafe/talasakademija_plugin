@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "admin": {
+      ".read": "auth !== null && root.child('admin').child(auth.uid).val() === true",
+      ".write": "auth !== null && root.child('admin').child(auth.uid).val() === true"
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth !== null && (auth.uid === $uid || root.child('admin').child(auth.uid).val() === true)",
+        ".write": "auth !== null && (auth.uid === $uid || root.child('admin').child(auth.uid).val() === true)"
+      }
+    },
+    "userProfiles": {
+      ".read": "auth !== null",
+      ".write": "auth !== null && root.child('admin').child(auth.uid).val() === true"
+    },
+    "courses": {
+      ".read": "auth !== null",
+      ".write": "auth !== null && root.child('admin').child(auth.uid).val() === true"
+    }
+  }
+} 
